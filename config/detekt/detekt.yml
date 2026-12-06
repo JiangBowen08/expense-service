@@ -1,0 +1,32 @@
+# Detekt 2.0 configuration for the expense service.
+# Only rules whose defaults do not fit a multi-module Ktor/CLI project are
+# overridden; every other rule keeps its default (buildUponDefaultConfig=true).
+
+complexity:
+  LongMethod:
+    active: true
+    allowedLines: 90
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 18
+
+style:
+  MaxLineLength:
+    active: true
+    maxLineLength: 130
+    excludePackageStatements: true
+    excludeImportStatements: true
+  MagicNumber:
+    # HTTP/status codes and small formatting literals are not domain constants.
+    active: false
+  ReturnCount:
+    active: false
+  WildcardImport:
+    active: true
+    excludes: ['**/test/**']
+
+naming:
+  FunctionNaming:
+    active: true
+    # Test methods use natural-language names with spaces via backticks.
+    excludes: ['**/test/**']
