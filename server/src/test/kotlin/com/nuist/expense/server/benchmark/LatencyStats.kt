@@ -19,7 +19,7 @@ class LatencyStats(
         return ordered[index]
     }
 
-    fun throughput(threads: Int): BigDecimal {
+    fun throughput(): BigDecimal {
         if (totalMs == 0L) return BigDecimal.ZERO
         val seconds = BigDecimal(totalMs).divide(BigDecimal(1000), 3, RoundingMode.HALF_UP)
         return BigDecimal(samples.size).divide(seconds, 1, RoundingMode.HALF_UP)
@@ -32,7 +32,7 @@ class LatencyStats(
             averageMs.toPlainString(),
             percentile(50),
             percentile(95),
-            throughput(threads).toPlainString(),
+            throughput().toPlainString(),
             threads,
         )
 }
