@@ -37,11 +37,12 @@ jobs:
 
       - name: Build and push container image
         run: |
-          IMAGE="ghcr.io/${{ github.repository }}:${GITHUB_REF_NAME}"
+          REPO="${GITHUB_REPOSITORY,,}"
+          IMAGE="ghcr.io/${REPO}:${GITHUB_REF_NAME}"
           docker build -t "$IMAGE" .
-          docker tag "$IMAGE" "ghcr.io/${{ github.repository }}:latest"
+          docker tag "$IMAGE" "ghcr.io/${REPO}:latest"
           docker push "$IMAGE"
-          docker push "ghcr.io/${{ github.repository }}:latest"
+          docker push "ghcr.io/${REPO}:latest"
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
