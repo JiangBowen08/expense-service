@@ -6,6 +6,7 @@ WORKDIR /app
 COPY settings.gradle.kts build.gradle.kts gradle.properties ./
 COPY common ./common
 COPY server ./server
+COPY client ./client
 RUN gradle :server:installDist --no-daemon
 
 # Runtime stage: slim JRE plus the generated distribution.
