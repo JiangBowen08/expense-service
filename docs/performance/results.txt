@@ -1,0 +1,6 @@
+Performance probe (in-memory H2, single host)
+Create (POST)          samples=200  avg=  8.38 ms  p50=   6 ms  p95=   9 ms  throughput=  119.4 req/s (threads=1)
+Read (GET by id)       samples=400  avg=  4.20 ms  p95=   9 ms  throughput=  238.2 req/s (threads=8)
+
+Environment: Temurin JDK 25, embedded Netty + H2 in-memory database, Windows host.
+Reproduce with: ./gradlew performanceProbe
